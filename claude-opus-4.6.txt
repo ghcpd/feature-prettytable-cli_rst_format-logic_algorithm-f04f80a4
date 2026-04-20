@@ -1,0 +1,612 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `8835afda-d327-44cd-9d4f-3d0c822b05d6`  
+> - **Started:** 4/20/2026, 7:24:57 AM  
+> - **Duration:** 1m 30s  
+> - **Exported:** 4/20/2026, 7:26:27 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_9bfec36a.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_9bfec36a.txt.**
+
+/tmp/prompt_9bfec36a.txt
+
+<details>
+<summary>65 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: jazzband/prettytable
+7. - Local repo: /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo  (read & edit files here)
+8. - Docker container: bugbash-d9190f6d  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Header separator renders as plain ASCII dashes in single-border and double-border styles
+12. 
+13. I just updated prettytable and noticed that my tables look weird when using the fancier border styles. Specifically, the horizontal line right under the column headers is showing up as regular ASCII minus signs (`-`) while the rest of the table borders use the correct Unicode box-drawing characters.
+14. 
+15. For example, with the single-border style I'm seeing something like:
+16. 
+17. ```
+18. ┌────────┬────────┐
+19. │ Name   │ Score  │
+20. ├--------┼--------┤   ← this line is wrong
+21. │ Alice  │ 95     │
+22. ├────────┼────────┤   ← this line is correct
+23. │ Bob    │ 82     │
+24. └────────┴────────┘
+25. ```
+26. 
+27. Notice how the line directly below the header uses `-` while every other horizontal rule uses `─`. The corner and junction characters (├, ┼, ┤) are fine — it's just the fill character in the header separator that's wrong.
+28. 
+29. Same issue happens with the double-border style too — the header separator uses ASCII dashes instead of the double-line `═` characters.
+30. 
+31. The default style and RST style look fine. It seems to only affect the styles that use special Unicode border characters.
+32. 
+33. This was working correctly before the update. I haven't changed anything in my code — just bumped the version of prettytable.
+34. 
+35. I'm on Python 3.11, Ubuntu 22.04. Terminal is gnome-terminal with full Unicode support. I've double-checked that it's not a font issue since the other lines in the same table render the Unicode characters just fine.
+36. 
+37. Maybe some character mapping got mixed up during a refactor? Or perhaps there's a new default that's overriding the style-specific characters for that particular line?
+38. 
+39. ## Setup (if needed)
+40. ```bash
+41. docker exec bugbash-d9190f6d bash -c "cd /repo && pip install -e ."
+42. ```
+43. 
+44. ## Testing
+45. Files are bind-mounted — edits in /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo are immediately visible
+46. in the container. No sync step is needed.
+47. ```bash
+48. docker exec bugbash-d9190f6d bash -c "cd /repo && python3 -m pytest tests/test_sections.py::TestRowEndSection::test_add_rows_divider tests/test_sections.py::TestRowEndSection::test_row_end_section_via_argument tests/test_sections.py::TestRowEndSection::test_row_end_section_via_method tests/test_style.py::TestPositionalJunctions::test_default tests/test_style.py::TestPositionalJunctions::test_hrule_all tests/test_style.py::TestPositionalJunctions::test_vrules_frame_with_title tests/test_style.py::TestPositionalJunctions::test_vrules_none tests/test_style.py::TestPositionalJunctions::test_with_title tests/test_style.py::TestStyle::test_style[TableStyle.DOUBLE_BORDER-\n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551          Table Caption          \u2551\n\u2560\u2550\u2550\u2550\u2566\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2566\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2566\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\n\u2551   \u2551 Field 1 \u2551 Field 2 \u2551 Field 3 \u2551\n\u2560\u2550\u2550\u2550\u256c\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256c\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256c\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\n\u2551 1 \u2551 value 1 \u2551  value2 \u2551  value3 \u2551\n\u2551 4 \u2551 value 4 \u2551  value5 \u2551  value6 \u2551\n\u2551 7 \u2551 value 7 \u2551  value8 \u2551  value9 \u2551\n\u255a\u2550\u2550\u2550\u2569\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2569\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2569\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n] tests/test_style.py::TestStyle::test_style[TableStyle.SINGLE_BORDER-\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502          Table Caption          \u2502\n\u251c\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502   \u2502 Field 1 \u2502 Field 2 \u2502 Field 3 \u2502\n\u251c\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1 \u2502 value 1 \u2502  value2 \u2502  value3 \u2502\n\u2502 4 \u2502 value 4 \u2502  value5 \u2502  value6 \u2502\n\u2502 7 \u2502 value 7 \u2502  value8 \u2502  value9 \u2502\n\u2514\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n] tests/test_style.py::TestStyle::test_style_reset[DOUBLE_BORDER] tests/test_style.py::TestStyle::test_style_reset[SINGLE_BORDER] -xvs"
+49. ```
+50. 
+51. ## Workflow
+52. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo.
+53.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+54. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+55. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo.
+56. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+57.    docker exec bugbash-d9190f6d bash -c "cd /repo && python3 -m pytest tests/test_sections.py::TestRowEndSection::test_add_rows_divider tests/test_sections.py::TestRowEndSection::test_row_end_section_via_argument tests/test_sections.py::TestRowEndSection::test_row_end_section_via_method tests/test_style.py::TestPositionalJunctions::test_default tests/test_style.py::TestPositionalJunctions::test_hrule_all tests/test_style.py::TestPositionalJunctions::test_vrules_frame_with_title tests/test_style.py::TestPositionalJunctions::test_vrules_none tests/test_style.py::TestPositionalJunctions::test_with_title tests/test_style.py::TestStyle::test_style[TableStyle.DOUBLE_BORDER-\n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551          Table Caption          \u2551\n\u2560\u2550\u2550\u2550\u2566\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2566\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2566\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\n\u2551   \u2551 Field 1 \u2551 Field 2 \u2551 Field 3 \u2551\n\u2560\u2550\u2550\u2550\u256c\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256c\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256c\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\n\u2551 1 \u2551 value 1 \u2551  value2 \u2551  value3 \u2551\n\u2551 4 \u2551 value 4 \u2551  value5 \u2551  value6 \u2551\n\u2551 7 \u2551 value 7 \u2551  value8 \u2551  value9 \u2551\n\u255a\u2550\u2550\u2550\u2569\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2569\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2569\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n] tests/test_style.py::TestStyle::test_style[TableStyle.SINGLE_BORDER-\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502          Table Caption          \u2502\n\u251c\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502   \u2502 Field 1 \u2502 Field 2 \u2502 Field 3 \u2502\n\u251c\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1 \u2502 value 1 \u2502  value2 \u2502  value3 \u2502\n\u2502 4 \u2502 value 4 \u2502  value5 \u2502  value6 \u2502\n\u2502 7 \u2502 value 7 \u2502  value8 \u2502  value9 \u2502\n\u2514\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n] tests/test_style.py::TestStyle::test_style_reset[DOUBLE_BORDER] tests/test_style.py::TestStyle::test_style_reset[SINGLE_BORDER] -xvs"
+58. 5. **Iterate** until all tests pass.
+59. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo && git diff` to output the final patch.
+60. 
+61. IMPORTANT:
+62. - Only modify files necessary to fix the bug.
+63. - Do NOT refactor or change unrelated code.
+64. - Ensure ALL existing tests still pass.
+65.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src
+
+```
+prettytable
+```
+
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable
+
+<details>
+<summary>6 lines</summary>
+
+```
+__init__.py
+__main__.py
+_version.py
+colortable.py
+prettytable.py
+py.typed
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py
+
+```
+File too large to read at once (118.1 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py**
+
+"SINGLE_BORDER|DOUBLE_BORDER|horizontal_char|header" (/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py)
+
+<details>
+<summary>6 matches</summary>
+
+```
+Output too large to read at once (31.1 KB). Saved to: /tmp/copilot-tool-output-1776669919755-7lpe2v.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py:67:    DOUBLE_BORDER = 15
+/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py:68:    SINGLE_BORDER = 16
+/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py:83:_DEPRECATED_DOUBLE_BORDER: Final = TableSty
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### 💬 Copilot
+
+Let me search more specifically for where SINGLE_BORDER and DOUBLE_BORDER styles set horizontal_char.
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py**
+
+"def set_style|def _set_style|SINGLE_BORDER|DOUBLE_BORDER" (/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py)
+
+<details>
+<summary>7 matches</summary>
+
+```
+/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py:67:    DOUBLE_BORDER = 15
+/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py:68:    SINGLE_BORDER = 16
+/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py:83:_DEPRECATED_DOUBLE_BORDER: Final = TableStyle.DOUBLE_BORDER
+/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py:84:_DEPRECATED_SINGLE_BORDER: Final = TableStyle.SINGLE_BORDER
+/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py:1703:    def set_style(self, style: TableStyle) -> None:
+/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py:1714:        elif style == TableStyle.DOUBLE_BORDER:
+/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py:1716:        elif style == TableStyle.SINGLE_BORDER:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py (lines 1703-1800)
+
+<details>
+<summary>98 lines</summary>
+
+```
+1703.     def set_style(self, style: TableStyle) -> None:
+1704.         self._set_default_style()
+1705.         self._style = style
+1706.         if style == TableStyle.MSWORD_FRIENDLY:
+1707.             self._set_msword_style()
+1708.         elif style == TableStyle.PLAIN_COLUMNS:
+1709.             self._set_columns_style()
+1710.         elif style == TableStyle.MARKDOWN:
+1711.             self._set_markdown_style()
+1712.         elif style == TableStyle.ORGMODE:
+1713.             self._set_orgmode_style()
+1714.         elif style == TableStyle.DOUBLE_BORDER:
+1715.             self._set_double_border_style()
+1716.         elif style == TableStyle.SINGLE_BORDER:
+1717.             self._set_single_border_style()
+1718.         elif style == TableStyle.RST:
+1719.             self._set_rst_style()
+1720.         elif style == TableStyle.RANDOM:
+1721.             self._set_random_style()
+1722.         elif style != TableStyle.DEFAULT:
+1723.             msg = "Invalid pre-set style"
+1724.             raise ValueError(msg)
+1725. 
+1726.     def _set_orgmode_style(self) -> None:
+1727.         self.orgmode = True
+1728. 
+1729.     def _set_markdown_style(self) -> None:
+1730.         self.header = True
+1731.         self.border = True
+1732.         self._hrules = HRuleStyle.HEADER
+1733.         self.padding_width = 1
+1734.         self.left_padding_width = 1
+1735.         self.right_padding_width = 1
+1736.         self.vertical_char = "|"
+1737.         self.junction_char = "|"
+1738.         self._horizontal_align_char = ":"
+1739. 
+1740.     def _set_rst_style(self) -> None:
+1741.         self.header = True
+1742.         self.border = True
+1743.         self._hrules = HRuleStyle.ALL
+1744.         self.padding_width = 1
+1745.         self.left_padding_width = 1
+1746.         self.right_padding_width = 1
+1747.         self.vertical_char = "|"
+1748.         self.junction_char = "+"
+1749.         self.horizontal_char = "-"
+1750.         self._horizontal_align_char = None
+1751.         self.header_horizontal_char = "="
+1752. 
+1753.     def _set_default_style(self) -> None:
+1754.         self.header = True
+1755.         self.border = True
+1756.         self._hrules = HRuleStyle.FRAME
+1757.         self._vrules = VRuleStyle.ALL
+1758.         self.padding_width = 1
+1759.         self.left_padding_width = 1
+1760.         self.right_padding_width = 1
+1761.         self.vertical_char = "|"
+1762.         self.horizontal_char = "-"
+1763.         self._horizontal_align_char = None
+1764.         self.header_horizontal_char = "-"
+1765.         self.junction_char = "+"
+1766.         self._top_junction_char = None
+1767.         self._bottom_junction_char = None
+1768.         self._right_junction_char = None
+1769.         self._left_junction_char = None
+1770.         self._top_right_junction_char = None
+1771.         self._top_left_junction_char = None
+1772.         self._bottom_right_junction_char = None
+1773.         self._bottom_left_junction_char = None
+1774. 
+1775.     def _set_msword_style(self) -> None:
+1776.         self.header = True
+1777.         self.border = True
+1778.         self._hrules = HRuleStyle.NONE
+1779.         self.padding_width = 1
+1780.         self.left_padding_width = 1
+1781.         self.right_padding_width = 1
+1782.         self.vertical_char = "|"
+1783. 
+1784.     def _set_columns_style(self) -> None:
+1785.         self.header = True
+1786.         self.border = False
+1787.         self.padding_width = 1
+1788.         self.left_padding_width = 0
+1789.         self.right_padding_width = 8
+1790. 
+1791.     def _set_double_border_style(self) -> None:
+1792.         self.horizontal_char = "═"
+1793.         self.vertical_char = "║"
+1794.         self.junction_char = "╬"
+1795.         self.top_junction_char = "╦"
+1796.         self.bottom_junction_char = "╩"
+1797.         self.right_junction_char = "╣"
+1798.         self.left_junction_char = "╠"
+1799.         self.top_right_junction_char = "╗"
+1800.         self.top_left_junction_char = "╔"
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py (lines 1800-1830)
+
+<details>
+<summary>31 lines</summary>
+
+```
+1800.         self.top_left_junction_char = "╔"
+1801.         self.bottom_right_junction_char = "╝"
+1802.         self.bottom_left_junction_char = "╚"
+1803. 
+1804.     def _set_single_border_style(self) -> None:
+1805.         self.horizontal_char = "─"
+1806.         self.vertical_char = "│"
+1807.         self.junction_char = "┼"
+1808.         self.top_junction_char = "┬"
+1809.         self.bottom_junction_char = "┴"
+1810.         self.right_junction_char = "┤"
+1811.         self.left_junction_char = "├"
+1812.         self.top_right_junction_char = "┐"
+1813.         self.top_left_junction_char = "┌"
+1814.         self.bottom_right_junction_char = "┘"
+1815.         self.bottom_left_junction_char = "└"
+1816. 
+1817.     def _set_random_style(self) -> None:
+1818.         # Just for fun!
+1819.         import random
+1820. 
+1821.         self.header = random.choice((True, False))
+1822.         self.border = random.choice((True, False))
+1823.         self._hrules = random.choice(list(HRuleStyle))
+1824.         self._vrules = random.choice(list(VRuleStyle))
+1825.         self.left_padding_width = random.randint(0, 5)
+1826.         self.right_padding_width = random.randint(0, 5)
+1827.         self.vertical_char = random.choice(r"~!@#$%^&*()_+|-=\{}[];':\",./;<>?")
+1828.         self.horizontal_char = random.choice(r"~!@#$%^&*()_+|-=\{}[];':\",./;<>?")
+1829.         self.junction_char = random.choice(r"~!@#$%^&*()_+|-=\{}[];':\",./;<>?")
+1830.         self.preserve_internal_border = random.choice((True, False))
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### 💬 Copilot
+
+I can see the bug. The `_set_double_border_style()` and `_set_single_border_style()` methods don't set `header_horizontal_char`, so it stays as `"-"` from `_set_default_style()`. Let me verify and fix this.
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py
+
+```
+File /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py
+
+```
+File /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo/src/prettytable/prettytable.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 1m 2s</sub>
+
+### 💬 Copilot
+
+Now let me run the tests:
+
+---
+
+<sub>⏱️ 1m 4s</sub>
+
+### ✅ `bash`
+
+**Run tests to validate fix**
+
+$ cd /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo && docker exec bugbash-d9190f6d bash -c 'cd /repo && python3 -m pytest tests/test_sections.py::TestRowEndSection::test_add_rows_divider tests/test_sections.py::TestRowEndSection::test_row_end_section_via_argument tests/test_sections.py::TestRowEndSection::test_row_end_section_via_method tests/test_style.py::TestPositionalJunctions::test_default tests/test_style.py::TestPositionalJunctions::test_hrule_all tests/test_style.py::TestPositionalJunctions::test_vrules_frame_with_title tests/test_style.py::TestPositionalJunctions::test_vrules_none tests/test_style.py::TestPositionalJunctions::test_with_title "tests/test_style.py::TestStyle::test_style[TableStyle.DOUBLE_BORDER-\n╔═════════════════════════════════╗\n║          Table Caption          ║\n╠═══╦═════════╦═════════╦═════════╣\n║   ║ Field 1 ║ Field 2 ║ Field 3 ║\n╠═══╬═════════╬═════════╬═════════╣\n║ 1 ║ value 1 ║  value2 ║  value3 ║\n║ 4 ║ value 4 ║  value5 ║  value6 ║\n║ 7 ║ value 7 ║  value8 ║  value9 ║\n╚═══╩═════════╩═════════╩═════════╝\n]" "tests/test_style.py::TestStyle::test_style[TableStyle.SINGLE_BORDER-\n┌─────────────────────────────────┐\n│          Table Caption          │\n├───┬─────────┬─────────┬─────────┤\n│   │ Field 1 │ Field 2 │ Field 3 │\n├───┼─────────┼─────────┼─────────┤\n│ 1 │ value 1 │  value2 │  value3 │\n│ 4 │ value 4 │  value5 │  value6 │\n│ 7 │ value 7 │  value8 │  value9 │\n└───┴─────────┴─────────┴─────────┘\n]" tests/test_style.py::TestStyle::test_style_reset[DOUBLE_BORDER] tests/test_style.py::TestStyle::test_style_reset[SINGLE_BORDER] -xvs'
+
+<details>
+<summary>13 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collecting ... collected 10 items
+
+============================ no tests ran in 0.05s =============================
+ERROR: not found: /repo/tests/test_style.py::TestStyle::test_style
+(no match in any of [<Class TestStyle>])
+
+ERROR: not found: /repo/tests/test_style.py::TestStyle::test_style
+(no match in any of [<Class TestStyle>])
+<exited with exit code 4>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 10s</sub>
+
+### 💬 Copilot
+
+The parametrized test names with unicode are tricky. Let me try a different approach:
+
+---
+
+<sub>⏱️ 1m 11s</sub>
+
+### ✅ `bash`
+
+**Run tests with -k filter**
+
+$ cd /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo && docker exec bugbash-d9190f6d bash -c 'cd /repo && python3 -m pytest tests/test_sections.py::TestRowEndSection tests/test_style.py::TestPositionalJunctions tests/test_style.py::TestStyle::test_style_reset -xvs -k "DOUBLE_BORDER or SINGLE_BORDER or test_add_rows_divider or test_row_end_section_via_argument or test_row_end_section_via_method or test_default or test_hrule_all or test_vrules_frame_with_title or test_vrules_none or test_with_title"'
+
+<details>
+<summary>20 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collecting ... collected 19 items / 8 deselected / 11 selected
+
+tests/test_sections.py::TestRowEndSection::test_row_end_section_via_argument PASSED
+tests/test_sections.py::TestRowEndSection::test_row_end_section_via_method PASSED
+tests/test_sections.py::TestRowEndSection::test_add_rows_divider PASSED
+tests/test_style.py::TestPositionalJunctions::test_default PASSED
+tests/test_style.py::TestPositionalJunctions::test_with_title PASSED
+tests/test_style.py::TestPositionalJunctions::test_with_title_no_header PASSED
+tests/test_style.py::TestPositionalJunctions::test_hrule_all PASSED
+tests/test_style.py::TestPositionalJunctions::test_vrules_none PASSED
+tests/test_style.py::TestPositionalJunctions::test_vrules_frame_with_title PASSED
+tests/test_style.py::TestStyle::test_style_reset[DOUBLE_BORDER] PASSED
+tests/test_style.py::TestStyle::test_style_reset[SINGLE_BORDER] PASSED
+
+======================= 11 passed, 8 deselected in 0.04s =======================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 16s</sub>
+
+### 💬 Copilot
+
+Now let me also run the test_style tests for DOUBLE_BORDER and SINGLE_BORDER styles:
+
+---
+
+<sub>⏱️ 1m 17s</sub>
+
+### ✅ `bash`
+
+**Run style tests for border styles**
+
+$ cd /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo && docker exec bugbash-d9190f6d bash -c 'cd /repo && python3 -m pytest tests/test_style.py::TestStyle::test_style -xvs -k "DOUBLE_BORDER or SINGLE_BORDER"'
+
+<details>
+<summary>11 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collecting ... collected 9 items / 7 deselected / 2 selected
+
+tests/test_style.py::TestStyle::test_style[TableStyle.DOUBLE_BORDER-\n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551          Table Caption          \u2551\n\u2560\u2550\u2550\u2550\u2566\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2566\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2566\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\n\u2551   \u2551 Field 1 \u2551 Field 2 \u2551 Field 3 \u2551\n\u2560\u2550\u2550\u2550\u256c\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256c\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256c\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\n\u2551 1 \u2551 value 1 \u2551  value2 \u2551  value3 \u2551\n\u2551 4 \u2551 value 4 \u2551  value5 \u2551  value6 \u2551\n\u2551 7 \u2551 value 7 \u2551  value8 \u2551  value9 \u2551\n\u255a\u2550\u2550\u2550\u2569\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2569\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2569\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n] PASSED
+tests/test_style.py::TestStyle::test_style[TableStyle.SINGLE_BORDER-\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502          Table Caption          \u2502\n\u251c\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502   \u2502 Field 1 \u2502 Field 2 \u2502 Field 3 \u2502\n\u251c\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1 \u2502 value 1 \u2502  value2 \u2502  value3 \u2502\n\u2502 4 \u2502 value 4 \u2502  value5 \u2502  value6 \u2502\n\u2502 7 \u2502 value 7 \u2502  value8 \u2502  value9 \u2502\n\u2514\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n] PASSED
+
+======================= 2 passed, 7 deselected in 0.03s ========================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 21s</sub>
+
+### 💬 Copilot
+
+All 13 tests pass. Let me show the final diff:
+
+---
+
+<sub>⏱️ 1m 21s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-f04f80a4_claude-opus-4.6_8jy2vw5f/repo && git diff
+
+<details>
+<summary>19 lines</summary>
+
+```diff
+diff --git a/src/prettytable/prettytable.py b/src/prettytable/prettytable.py
+index f24d1e9..a81d2c9 100644
+--- a/src/prettytable/prettytable.py
++++ b/src/prettytable/prettytable.py
+@@ -1800,6 +1800,7 @@ class PrettyTable:
+         self.top_left_junction_char = "╔"
+         self.bottom_right_junction_char = "╝"
+         self.bottom_left_junction_char = "╚"
++        self.header_horizontal_char = "═"
+ 
+     def _set_single_border_style(self) -> None:
+         self.horizontal_char = "─"
+@@ -1813,6 +1814,7 @@ class PrettyTable:
+         self.top_left_junction_char = "┌"
+         self.bottom_right_junction_char = "┘"
+         self.bottom_left_junction_char = "└"
++        self.header_horizontal_char = "─"
+ 
+     def _set_random_style(self) -> None:
+         # Just for fun!
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 30s</sub>
+
+### 💬 Copilot
+
+**Root cause:** `_set_double_border_style()` and `_set_single_border_style()` didn't set `header_horizontal_char`, so it inherited the ASCII `"-"` from `_set_default_style()` (called first in `set_style`). 
+
+**Fix:** Added `self.header_horizontal_char = "═"` to double-border and `self.header_horizontal_char = "─"` to single-border style methods, matching their respective `horizontal_char`.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
