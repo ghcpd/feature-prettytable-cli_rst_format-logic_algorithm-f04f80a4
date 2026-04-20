@@ -1800,6 +1800,7 @@ class PrettyTable:
         self.top_left_junction_char = "╔"
         self.bottom_right_junction_char = "╝"
         self.bottom_left_junction_char = "╚"
+        self.header_horizontal_char = "═"
 
     def _set_single_border_style(self) -> None:
         self.horizontal_char = "─"
@@ -1813,6 +1814,7 @@ class PrettyTable:
         self.top_left_junction_char = "┌"
         self.bottom_right_junction_char = "┘"
         self.bottom_left_junction_char = "└"
+        self.header_horizontal_char = "─"
 
     def _set_random_style(self) -> None:
         # Just for fun!
