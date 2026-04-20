@@ -1761,7 +1761,7 @@ class PrettyTable:
         self.vertical_char = "|"
         self.horizontal_char = "-"
         self._horizontal_align_char = None
-        self.header_horizontal_char = "-"
+        self.header_horizontal_char = None
         self.junction_char = "+"
         self._top_junction_char = None
         self._bottom_junction_char = None
