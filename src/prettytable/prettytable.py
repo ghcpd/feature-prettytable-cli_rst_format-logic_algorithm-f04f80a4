@@ -1790,6 +1790,7 @@ class PrettyTable:
 
     def _set_double_border_style(self) -> None:
         self.horizontal_char = "═"
+        self.header_horizontal_char = "═"
         self.vertical_char = "║"
         self.junction_char = "╬"
         self.top_junction_char = "╦"
@@ -1803,6 +1804,7 @@ class PrettyTable:
 
     def _set_single_border_style(self) -> None:
         self.horizontal_char = "─"
+        self.header_horizontal_char = "─"
         self.vertical_char = "│"
         self.junction_char = "┼"
         self.top_junction_char = "┬"
